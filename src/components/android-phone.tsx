@@ -310,7 +310,7 @@ function AppDrawer({ onOpenApp }: { onOpenApp: (id: AppId) => void }) {
   const [q, setQ] = useState("");
   const filtered = APPS.filter((a) => a.name.toLowerCase().includes(q.toLowerCase()));
   return (
-    <div className="absolute inset-0 z-10 bg-slate-900/80 backdrop-blur-xl px-5 pt-12 pb-24 overflow-y-auto">
+    <div className="absolute inset-0 z-10 bg-slate-900/80 backdrop-blur-xl px-5 pt-12 pb-24 overflow-y-auto animate-fade-in">
       <div className="mt-4 mb-5 flex items-center gap-2 rounded-full bg-white/15 px-4 py-2.5 text-sm text-white">
         <Search className="h-4 w-4 opacity-70" />
         <input
