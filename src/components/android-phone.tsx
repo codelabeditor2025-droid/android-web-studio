@@ -82,6 +82,26 @@ export function AndroidPhone() {
   const [activeApp, setActiveApp] = useState<AppId | null>(null);
   const [shade, setShade] = useState(false);
   const [dark, setDark] = useState(true);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const compute = () => {
+      const el = wrapRef.current;
+      if (!el) return;
+      const { width, height } = el.getBoundingClientRect();
+      const s = Math.min(width / 360, height / 740, 1);
+      setScale(s > 0 ? s : 1);
+    };
+    compute();
+    const ro = new ResizeObserver(compute);
+    if (wrapRef.current) ro.observe(wrapRef.current);
+    window.addEventListener("resize", compute);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", compute);
+    };
+  }, []);
 
   const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
   const dateStr = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
@@ -106,7 +126,11 @@ export function AndroidPhone() {
   };
 
   return (
-    <div className="relative w-[360px] h-[740px] rounded-[48px] bg-neutral-950 p-3 shadow-2xl ring-1 ring-white/10">
+    <div ref={wrapRef} className="relative w-full h-full flex items-center justify-center">
+      <div
+        style={{ transform: `scale(${scale})`, transformOrigin: "center center" }}
+        className="relative w-[360px] h-[740px] rounded-[48px] bg-neutral-950 p-3 shadow-2xl ring-1 ring-white/10 shrink-0"
+      >
       {/* side buttons */}
       <div className="absolute -left-1 top-32 h-16 w-1 rounded-l bg-neutral-800" />
       <div className="absolute -right-1 top-28 h-10 w-1 rounded-r bg-neutral-800" />
@@ -153,6 +177,7 @@ export function AndroidPhone() {
             onRecents={() => setScreen("drawer")}
           />
         )}
+      </div>
       </div>
     </div>
   );
