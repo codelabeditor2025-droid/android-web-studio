@@ -22,7 +22,7 @@ import {
   Mail,
   Calendar,
   Settings,
-  Image as ImageIcon,
+  ImageIcon,
   Clock,
   Calculator,
   Map,
@@ -33,7 +33,7 @@ import {
   ArrowLeft,
   Send,
   Delete,
-} from "lucide-react";
+} from "./icons";
 
 type AppId =
   | "phone" | "messages" | "camera" | "chrome" | "music" | "mail"
