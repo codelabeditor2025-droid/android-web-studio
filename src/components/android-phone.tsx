@@ -451,7 +451,7 @@ function AppView({ appId, onBack }: { appId: AppId; onBack: () => void }) {
   const app = APPS.find((a) => a.id === appId)!;
   const Icon = app.icon;
   return (
-    <div className="absolute inset-0 z-10 bg-slate-100 text-slate-900 flex flex-col pb-14">
+    <div className="absolute inset-0 z-10 bg-slate-100 text-slate-900 flex flex-col pb-14 animate-scale-in origin-center">
       <div className={`flex items-center gap-3 px-4 pt-10 pb-3 ${app.bg} ${app.fg ?? "text-white"}`}>
         <button onClick={onBack} aria-label="Back">
           <ArrowLeft className="h-5 w-5" />
